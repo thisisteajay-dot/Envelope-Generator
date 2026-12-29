@@ -1,0 +1,145 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Envelope</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f0f2f5;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        #box-container {
+            text-align: center;
+        }
+
+        .box {
+            width: 150px;
+            height: 150px;
+            background-color: #8B4513;
+            margin: 0 auto;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .box:hover {
+            transform: scale(1.05);
+        }
+
+        .lid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #A0522D;
+            clip-path: polygon(0 0, 50% 100%, 100% 0);
+        }
+
+        #envelope {
+            width: 200px;
+            height: 140px;
+            background-color: #fff;
+            margin: 0 auto;
+            position: relative;
+            display: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        #letter {
+            width: 180px;
+            height: 120px;
+            background-color: #fff8dc;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: none;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        #controls {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="box-container">
+        <div class="box" onclick="openBox()">
+            <div class="lid"></div>
+        </div>
+        <p>Click the box</p>
+    </div>
+
+    <div id="envelope" onclick="openEnvelope()"></div>
+    <div id="letter"></div>
+
+    <div id="controls">
+        <button onclick="toggleMusic()">🎵 Toggle Music</button>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        const correctCode = "1234"; // Set your passcode here
+        let musicPlaying = false;
+
+        function openBox() {
+            const entered = prompt("Enter passcode to open box:");
+            if (entered === correctCode) {
+                document.getElementById('box-container').style.display = 'none';
+                const envelope = document.getElementById('envelope');
+                envelope.style.display = 'block';
+                startMusic();
+            } else {
+                alert("Incorrect passcode!");
+            }
+        }
+
+        function openEnvelope() {
+            const letter = document.getElementById('letter');
+            letter.innerHTML = "<h3>Special Message</h3><p>This is your secret letter waiting inside the envelope!</p>";
+            letter.style.display = 'block';
+        }
+
+        function startMusic() {
+            const music = document.getElementById('bg-music');
+            if (!musicPlaying) {
+                music.play().then(() => {
+                    musicPlaying = true;
+                }).catch(e => console.log("Autoplay prevented"));
+            }
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            if (musicPlaying) {
+                music.pause();
+            } else {
+                music.play();
+            }
+            musicPlaying = !musicPlaying;
+        }
+    </script>
+</body>
+</html>
+```
